@@ -92,6 +92,7 @@ export default function Landing() {
         <img src="/mentoria-assets/brand/logo-inova.webp" alt="InovaSensor" width={130} height={26} loading="lazy" />
         <p>IA trabalhando na sua clínica. As pessoas mantêm o comando.</p>
         <p>© {new Date().getFullYear()} InovaSensor. Parque de Inovação Tecnológica de São José dos Campos. <a href="/privacidade">Política de privacidade</a></p>
+        <p>Do mesmo grupo: <a href="https://www.blnx.com.br/">BLNX, tecnologia em processos e PlanSME</a>.</p>
       </div>
     </footer>
 
