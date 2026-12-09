@@ -1,7 +1,7 @@
-import {useEffect, useRef, useState, type CSSProperties} from 'react';
+import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import {CTA} from '../cta';
 import {Icon} from '../icons';
-import {calcular, EVENTOS, guardarCalculo, medir, reais} from '../medir';
+import {calcular, EVENTOS, guardarCalculo, medir, reais, type Calculo} from '../medir';
 import {gsap, reduzido} from '../motion';
 import './faltas.css';
 
@@ -10,7 +10,12 @@ const PARTIDA = {consultas: 20, faltas: 15, ticket: 200, dias: 22};
 const CADEIRAS = 20;
 const limitar = (v: number, min: number, max: number) => Math.min(max, Math.max(min, Number.isFinite(v) ? v : min));
 
-export default function Faltas() {
+// Na página /diagnostico (quem vem do formulário do anúncio) o botão vai direto para o WhatsApp do Gustavo,
+// com a conta escrita na mensagem. No site principal ele desce para o formulário da avaliação.
+export type DestinoWhatsApp = {rotulo: string; link: (c: Calculo, mexeu: boolean) => string;
+  kicker: string; titulo: ReactNode; lead: string};
+
+export default function Faltas({whatsapp}: {whatsapp?: DestinoWhatsApp} = {}) {
   const [consultas, setConsultas] = useState(PARTIDA.consultas);
   const [faltas, setFaltas] = useState(PARTIDA.faltas);
   const [ticket, setTicket] = useState(String(PARTIDA.ticket));
@@ -50,9 +55,15 @@ export default function Faltas() {
   return <section id="faltas" className="s-faltas" data-tema="escuro" aria-labelledby="faltas-titulo">
     <div className="cl-wrap s-faltas__grade">
       <header className="s-faltas__cab">
-        <p className="cl-kicker">Calculadora de faltas</p>
-        <h2 id="faltas-titulo" className="cl-h2">Quanto a cadeira vazia <em>custa por mês?</em></h2>
-        <p className="cl-lead">Coloque os números da sua clínica. A conta é simples: consultas por dia × faltas × valor médio da consulta × dias de atendimento.</p>
+        {whatsapp ? <>
+          <p className="cl-kicker">{whatsapp.kicker}</p>
+          <h1 id="faltas-titulo" className="cl-h2">{whatsapp.titulo}</h1>
+          <p className="cl-lead">{whatsapp.lead}</p>
+        </> : <>
+          <p className="cl-kicker">Calculadora de faltas</p>
+          <h2 id="faltas-titulo" className="cl-h2">Quanto a cadeira vazia <em>custa por mês?</em></h2>
+          <p className="cl-lead">Coloque os números da sua clínica. A conta é simples: consultas por dia × faltas × valor médio da consulta × dias de atendimento.</p>
+        </>}
       </header>
 
       <div className="s-faltas__painel">
@@ -70,12 +81,12 @@ export default function Faltas() {
           <div className="s-faltas__dupla">
             <label className="s-faltas__campo">
               <span className="s-faltas__rot">Valor médio da consulta</span>
-              <span className="s-faltas__num"><i>R$</i><input type="text" inputMode="numeric" maxLength={6} value={ticket}
+              <span className="s-faltas__num"><i>R$</i><input type="text" inputMode="numeric" onFocus={e => e.target.select()} maxLength={6} value={ticket}
                 onChange={e => mudar(setTicket)(e.target.value.replace(/\D/g, ''))} /></span>
             </label>
             <label className="s-faltas__campo">
               <span className="s-faltas__rot">Dias de atendimento no mês</span>
-              <span className="s-faltas__num"><input type="text" inputMode="numeric" maxLength={2} value={dias}
+              <span className="s-faltas__num"><input type="text" inputMode="numeric" onFocus={e => e.target.select()} maxLength={2} value={dias}
                 onChange={e => mudar(setDias)(e.target.value.replace(/\D/g, ''))} /><i>dias</i></span>
             </label>
           </div>
@@ -90,10 +101,18 @@ export default function Faltas() {
           <p className="s-faltas__rotulo">Deixa de entrar por mês</p>
           <p className="s-faltas__valor"><span className="cl-sr" aria-live="polite">{reais(conta.perda_mes)} por mês</span><span ref={numRef} aria-hidden="true">{reais(conta.perda_mes)}</span></p>
           <p className="s-faltas__dia">{reais(porDia)} por dia de atendimento</p>
-          <a className="cl-btn s-faltas__cta" href="#avaliacao" data-cta="avaliacao" data-cta-pos="calculadora">
-            {CTA}<Icon name="seta" size={18} />
-          </a>
-          <p className="s-faltas__nota"><Icon name="check" size={14} />{mexeu ? 'Essa conta vai junto no pedido da avaliação.' : 'Mexa nos números: a sua conta vai junto no pedido da avaliação.'}</p>
+          {whatsapp ? <>
+            <a className="cl-btn s-faltas__cta" href={whatsapp.link(conta, mexeu)} target="_blank" rel="noopener" data-cta="whatsapp" data-cta-pos="calculadora"
+              onClick={() => medir(EVENTOS.whatsapp, {value: conta.perda_mes, currency: 'BRL'})}>
+              {whatsapp.rotulo}<Icon name="seta" size={18} />
+            </a>
+            <p className="s-faltas__nota"><Icon name="check" size={14} />{mexeu ? 'Essa conta vai escrita na mensagem para o Gustavo.' : 'Mexa nos números: a sua conta vai escrita na mensagem para o Gustavo.'}</p>
+          </> : <>
+            <a className="cl-btn s-faltas__cta" href="#avaliacao" data-cta="avaliacao" data-cta-pos="calculadora">
+              {CTA}<Icon name="seta" size={18} />
+            </a>
+            <p className="s-faltas__nota"><Icon name="check" size={14} />{mexeu ? 'Essa conta vai junto no pedido da avaliação.' : 'Mexa nos números: a sua conta vai junto no pedido da avaliação.'}</p>
+          </>}
         </div>
       </div>
     </div>
