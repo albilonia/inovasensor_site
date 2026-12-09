@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
 import { Route as FiemsConectaPrivacidadeRouteImport } from './routes/fiems-conecta-privacidade'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ApiLeadsRouteImport } from './routes/api.leads'
@@ -20,6 +21,11 @@ import { Route as ApiMentoriaLeadsRouteImport } from './routes/api.mentoria.lead
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiagnosticoRoute = DiagnosticoRouteImport.update({
+  id: '/diagnostico',
+  path: '/diagnostico',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FiemsConectaPrivacidadeRoute = FiemsConectaPrivacidadeRouteImport.update({
@@ -55,6 +61,7 @@ const ApiMentoriaLeadsRoute = ApiMentoriaLeadsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/diagnostico': typeof DiagnosticoRoute
   '/fiems-conecta-privacidade': typeof FiemsConectaPrivacidadeRoute
   '/privacidade': typeof PrivacidadeRoute
   '/api/leads': typeof ApiLeadsRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/diagnostico': typeof DiagnosticoRoute
   '/fiems-conecta-privacidade': typeof FiemsConectaPrivacidadeRoute
   '/privacidade': typeof PrivacidadeRoute
   '/api/leads': typeof ApiLeadsRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/diagnostico': typeof DiagnosticoRoute
   '/fiems-conecta-privacidade': typeof FiemsConectaPrivacidadeRoute
   '/privacidade': typeof PrivacidadeRoute
   '/api/leads': typeof ApiLeadsRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/diagnostico'
     | '/fiems-conecta-privacidade'
     | '/privacidade'
     | '/api/leads'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/diagnostico'
     | '/fiems-conecta-privacidade'
     | '/privacidade'
     | '/api/leads'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/diagnostico'
     | '/fiems-conecta-privacidade'
     | '/privacidade'
     | '/api/leads'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DiagnosticoRoute: typeof DiagnosticoRoute
   FiemsConectaPrivacidadeRoute: typeof FiemsConectaPrivacidadeRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diagnostico': {
+      id: '/diagnostico'
+      path: '/diagnostico'
+      fullPath: '/diagnostico'
+      preLoaderRoute: typeof DiagnosticoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fiems-conecta-privacidade': {
@@ -177,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DiagnosticoRoute: DiagnosticoRoute,
   FiemsConectaPrivacidadeRoute: FiemsConectaPrivacidadeRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ApiLeadsRoute: ApiLeadsRoute,

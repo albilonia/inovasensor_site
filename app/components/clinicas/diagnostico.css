@@ -1,0 +1,13 @@
+/* Página /diagnostico: topo só com a marca e o bloco do que acontece no Diagnóstico de 1 hora. Escopado em .dg-. */
+.dg-topo{padding:20px 0 0}
+.dg-topo img{width:120px}
+.clinicas .dg-topo + main .s-faltas{padding-top:clamp(28px,4vw,56px)}
+.dg-hora{padding:clamp(48px,7vw,96px) 0}
+.dg-hora__titulo{margin-top:12px;font-size:clamp(28px,3.6vw,44px)}
+.dg-hora__lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.dg-hora__lista li{display:grid;gap:8px;padding:22px;border-radius:var(--raio);background:var(--papel-2);border:1px solid var(--papel-linha)}
+.dg-hora__lista span{font:500 13px/1 var(--f-mono);color:var(--rosa-forte)}
+.dg-hora__lista b{font:700 20px/1.2 var(--f-display);letter-spacing:-.02em}
+.dg-hora__lista p{font-size:15px;line-height:1.5;color:var(--tinta-2)}
+.dg-hora__quem{margin-top:24px;font-size:15px;color:var(--tinta-2)}
+@media (max-width:760px){.dg-hora__lista{grid-template-columns:minmax(0,1fr)}}
