@@ -18,6 +18,8 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#05161b" },
+      // Verificação do Bing Webmaster (conta gustavobilonia). O Bing alimenta a busca do ChatGPT e do Copilot.
+      { name: "msvalidate.01", content: "BD0125AE63E3148BFFBD9DCA91C0A75E" },
     ],
     links: [
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
