@@ -8,6 +8,7 @@ import Faltas from './secoes/Faltas';
 import Rotina from './secoes/Rotina';
 import Exemplos from './secoes/Exemplos';
 import Como from './secoes/Como';
+import Perguntas from './secoes/Perguntas';
 import AvaliacaoSecao from './secoes/AvaliacaoSecao';
 
 function useTopoRolado() {
@@ -73,6 +74,7 @@ export default function Landing() {
           <a href="#rotina">A recepção</a>
           <a href="#exemplos">O que muda</a>
           <a href="#como">Como funciona</a>
+          <a href="#perguntas">Perguntas</a>
         </nav>
         <a className="cl-btn cl-btn--sm" href="#avaliacao" data-cta="avaliacao" data-cta-pos="topo">{CTA}</a>
       </div>
@@ -84,6 +86,7 @@ export default function Landing() {
       <Rotina />
       <Exemplos />
       <Como />
+      <Perguntas />
       <AvaliacaoSecao />
     </main>
 
@@ -91,6 +94,7 @@ export default function Landing() {
       <div className="cl-wrap cl-rodape__grid">
         <img src="/mentoria-assets/brand/logo-inova.webp" alt="InovaSensor" width={130} height={26} loading="lazy" />
         <p>IA trabalhando na sua clínica. As pessoas mantêm o comando.</p>
+        <p><a href="https://www.instagram.com/inova_sensor/" target="_blank" rel="noopener">Instagram @inova_sensor</a></p>
         <p>© {new Date().getFullYear()} InovaSensor. Parque de Inovação Tecnológica de São José dos Campos. <a href="/privacidade">Política de privacidade</a></p>
       </div>
     </footer>

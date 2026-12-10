@@ -15,7 +15,8 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#05161b" },
     ],
     links: [
-      { rel: "icon", type: "image/webp", href: "/mentoria-assets/brand/logo-inova.webp" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
     scripts: [{ children: PIXEL_SCRIPT }],
   }),

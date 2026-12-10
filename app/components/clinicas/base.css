@@ -69,7 +69,9 @@ html:has(.clinicas),html:has(.clinicas) body{background:#14070f}
 .cl-topo__barra{height:100%;display:flex;align-items:center;gap:24px}
 .cl-marca img{width:132px;height:auto;filter:brightness(0) invert(1)}
 .cl-nav{display:flex;gap:28px;margin-left:auto;font-size:15px;color:var(--luz-2)}
-.cl-nav a{text-decoration:none;padding:10px 0}
+.cl-nav a{text-decoration:none;padding:10px 0;white-space:nowrap}
+.cl-topo .cl-btn{white-space:nowrap}
+@media (max-width:1100px){.cl-nav{display:none}.cl-topo .cl-btn{margin-left:auto}}
 .cl-nav a:hover{color:var(--luz)}
 /* integrador: no celular o topo fica só com a marca; o CTA vive no hero e na barra fixa (um botão por tela) */
 @media (max-width:760px){.cl-nav{display:none}.cl-topo .cl-btn{display:none}.cl-marca{display:inline-flex;align-items:center;min-height:44px}.cl-marca img{width:112px}}

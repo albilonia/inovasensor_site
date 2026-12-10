@@ -140,7 +140,7 @@ export default function Inicio() {
         <p className="cl-lead ini-lead">A gente monta no WhatsApp da sua clínica a confirmação da véspera, o encaixe quando alguém desmarca e o retorno de quem sumiu. A IA cuida do repetitivo, sua equipe mantém o comando e a recepção para de correr atrás da agenda.</p>
         <div className="ini-acao">
           <a className="cl-btn ini-cta" href="#avaliacao" data-cta="avaliacao" data-cta-pos="hero">{CTA}<Icon name="seta" size={20} /></a>
-          <p className="ini-garantia"><span className="ini-garantia__ic" aria-hidden="true"><Icon name="check" size={14} /></span>Odonto, médica, estética e fisio. Avaliação gratuita, sem compromisso.</p>
+          <p className="ini-garantia"><span className="ini-garantia__ic" aria-hidden="true"><Icon name="check" size={14} /></span>Odontologia estética e dermatologia. Diagnóstico de 1 hora gratuito, sem compromisso.</p>
           <a className="ini-calc" href="#faltas">Calcule quanto as faltas custam para você<Icon name="seta" size={16} /></a>
         </div>
       </div>

@@ -11,6 +11,8 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/fiems-conecta-privacidade")({
   // As fontes do Google só servem a esta página (saíram do root para não pesar na home).
   head: () => ({
+    // Documento de outro aplicativo: não deve aparecer na busca da InovaSensor.
+    meta: [{ name: "robots", content: "noindex" }],
     links: [
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

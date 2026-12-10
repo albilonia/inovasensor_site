@@ -75,7 +75,7 @@ const PASSOS = [
 
 const NAO = [
   {risco: 'Trocar a sua equipe', diz: 'A recepção continua com as pessoas de sempre. A IA tira o repetitivo das costas delas.'},
-  {risco: 'Deixar a IA decidir sozinha', diz: 'A IA responde o básico, como horário, endereço e preparo, e passa para a sua equipe tudo que é delicado.'},
+  {risco: 'Deixar a IA decidir sozinha', diz: 'Quem decide é a diretriz da sua clínica. A IA responde o que vocês liberarem e passa para a equipe o que a diretriz mandar passar.'},
   {risco: 'Pedir dados de pacientes', diz: 'Para mapear a operação, a gente olha o processo. Não pedimos a ficha de ninguém.'},
   {risco: 'Amarrar você a um sistema novo', diz: 'Ninguém precisa trocar de sistema para começar. A gente parte da rotina que vocês já têm.'},
 ];
@@ -316,7 +316,7 @@ export default function Como() {
             <p className="s-como__preco-big">Serviço<br />mensal.</p>
           </div>
           <div className="s-como__preco-b">
-            <p>O valor é combinado depois da avaliação, conforme o tamanho da operação. <strong>Você só decide depois de ver onde a IA entra na sua clínica.</strong></p>
+            <p>O valor é combinado depois do Diagnóstico de 1 hora, conforme o tamanho da operação. <strong>Você só decide depois de ver onde a IA entra na sua clínica.</strong></p>
             <a className="cl-btn" href="#avaliacao" data-cta="avaliacao" data-cta-pos="como-preco">{CTA}<Icon name="seta" size={20} /></a>
           </div>
         </div>

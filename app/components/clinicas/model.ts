@@ -4,7 +4,7 @@ import {z} from 'zod';
 // PERGUNTAS). O CMO lê as chaves; o texto é só para a tela.
 export const perguntas = {
   tipo_clinica: {titulo: 'Qual é o tipo da sua clínica?', opcoes: [
-    ['odonto', 'Odontológica'], ['medica', 'Médica'], ['estetica', 'Estética'], ['fisio', 'Fisioterapia'], ['outra', 'Outra'],
+    ['odonto', 'Odontológica'], ['medica', 'Médica'], ['estetica', 'Estética'], ['dermato', 'Dermatologia'], ['fisio', 'Fisioterapia'], ['outra', 'Outra'],
   ]},
   papel: {titulo: 'Você é:', opcoes: [
     ['dono', 'Dono(a) ou sócio(a)'], ['gestor', 'Gestor(a)'], ['recepcao', 'Recepção'], ['outro', 'Outro'],

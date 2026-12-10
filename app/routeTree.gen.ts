@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
 import { Route as FiemsConectaPrivacidadeRouteImport } from './routes/fiems-conecta-privacidade'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiLeadsRouteImport } from './routes/api.leads'
 import { Route as MentoriaIaIndexRouteImport } from './routes/mentoria-ia.index'
 import { Route as MentoriaIaPrivacidadeRouteImport } from './routes/mentoria-ia.privacidade'
@@ -36,6 +37,11 @@ const FiemsConectaPrivacidadeRoute = FiemsConectaPrivacidadeRouteImport.update({
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiLeadsRoute = ApiLeadsRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/diagnostico': typeof DiagnosticoRoute
   '/fiems-conecta-privacidade': typeof FiemsConectaPrivacidadeRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
   '/mentoria-ia/privacidade': typeof MentoriaIaPrivacidadeRoute
   '/mentoria-ia/': typeof MentoriaIaIndexRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/diagnostico': typeof DiagnosticoRoute
   '/fiems-conecta-privacidade': typeof FiemsConectaPrivacidadeRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
   '/mentoria-ia/privacidade': typeof MentoriaIaPrivacidadeRoute
   '/mentoria-ia': typeof MentoriaIaIndexRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/diagnostico': typeof DiagnosticoRoute
   '/fiems-conecta-privacidade': typeof FiemsConectaPrivacidadeRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
   '/mentoria-ia/privacidade': typeof MentoriaIaPrivacidadeRoute
   '/mentoria-ia/': typeof MentoriaIaIndexRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/diagnostico'
     | '/fiems-conecta-privacidade'
     | '/privacidade'
+    | '/sitemap.xml'
     | '/api/leads'
     | '/mentoria-ia/privacidade'
     | '/mentoria-ia/'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/diagnostico'
     | '/fiems-conecta-privacidade'
     | '/privacidade'
+    | '/sitemap.xml'
     | '/api/leads'
     | '/mentoria-ia/privacidade'
     | '/mentoria-ia'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/diagnostico'
     | '/fiems-conecta-privacidade'
     | '/privacidade'
+    | '/sitemap.xml'
     | '/api/leads'
     | '/mentoria-ia/privacidade'
     | '/mentoria-ia/'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   DiagnosticoRoute: typeof DiagnosticoRoute
   FiemsConectaPrivacidadeRoute: typeof FiemsConectaPrivacidadeRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
   MentoriaIaPrivacidadeRoute: typeof MentoriaIaPrivacidadeRoute
   MentoriaIaIndexRoute: typeof MentoriaIaIndexRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/privacidade'
       fullPath: '/privacidade'
       preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/leads': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   DiagnosticoRoute: DiagnosticoRoute,
   FiemsConectaPrivacidadeRoute: FiemsConectaPrivacidadeRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiLeadsRoute: ApiLeadsRoute,
   MentoriaIaPrivacidadeRoute: MentoriaIaPrivacidadeRoute,
   MentoriaIaIndexRoute: MentoriaIaIndexRoute,

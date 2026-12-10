@@ -11,7 +11,7 @@ const CADEIRAS = 20;
 const limitar = (v: number, min: number, max: number) => Math.min(max, Math.max(min, Number.isFinite(v) ? v : min));
 
 // Na página /diagnostico (quem vem do formulário do anúncio) o botão vai direto para o WhatsApp do Gustavo,
-// com a conta escrita na mensagem. No site principal ele desce para o formulário da avaliação.
+// com a conta escrita na mensagem. No site principal ele desce para o formulário do diagnóstico.
 export type DestinoWhatsApp = {rotulo: string; link: (c: Calculo, mexeu: boolean) => string;
   kicker: string; titulo: ReactNode; lead: string};
 
@@ -62,7 +62,7 @@ export default function Faltas({whatsapp}: {whatsapp?: DestinoWhatsApp} = {}) {
         </> : <>
           <p className="cl-kicker">Calculadora de faltas</p>
           <h2 id="faltas-titulo" className="cl-h2">Quanto a cadeira vazia <em>custa por mês?</em></h2>
-          <p className="cl-lead">Coloque os números da sua clínica. A conta é simples: consultas por dia × faltas × valor médio da consulta × dias de atendimento.</p>
+          <p className="cl-lead">Coloque os números da sua clínica. A conta é simples: consultas por dia × faltas × valor médio da consulta × dias de atendimento. No exemplo de 20 consultas por dia, 15% de faltas, R$ 200 por consulta e 22 dias, são R$ 13.200 por mês que não entram.</p>
         </>}
       </header>
 
@@ -111,7 +111,7 @@ export default function Faltas({whatsapp}: {whatsapp?: DestinoWhatsApp} = {}) {
             <a className="cl-btn s-faltas__cta" href="#avaliacao" data-cta="avaliacao" data-cta-pos="calculadora">
               {CTA}<Icon name="seta" size={18} />
             </a>
-            <p className="s-faltas__nota"><Icon name="check" size={14} />{mexeu ? 'Essa conta vai junto no pedido da avaliação.' : 'Mexa nos números: a sua conta vai junto no pedido da avaliação.'}</p>
+            <p className="s-faltas__nota"><Icon name="check" size={14} />{mexeu ? 'Essa conta vai junto no pedido do diagnóstico.' : 'Mexa nos números: a sua conta vai junto no pedido do diagnóstico.'}</p>
           </>}
         </div>
       </div>
