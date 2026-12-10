@@ -15,6 +15,8 @@ import { Route as FiemsConectaPrivacidadeRouteImport } from './routes/fiems-cone
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiLeadsRouteImport } from './routes/api.leads'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as MentoriaIaIndexRouteImport } from './routes/mentoria-ia.index'
 import { Route as MentoriaIaPrivacidadeRouteImport } from './routes/mentoria-ia.privacidade'
 import { Route as ApiMentoriaLeadsRouteImport } from './routes/api.mentoria.leads'
@@ -49,6 +51,16 @@ const ApiLeadsRoute = ApiLeadsRouteImport.update({
   path: '/api/leads',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MentoriaIaIndexRoute = MentoriaIaIndexRouteImport.update({
   id: '/mentoria-ia/',
   path: '/mentoria-ia/',
@@ -72,7 +84,9 @@ export interface FileRoutesByFullPath {
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/mentoria-ia/privacidade': typeof MentoriaIaPrivacidadeRoute
+  '/blog/': typeof BlogIndexRoute
   '/mentoria-ia/': typeof MentoriaIaIndexRoute
   '/api/mentoria/leads': typeof ApiMentoriaLeadsRoute
 }
@@ -83,7 +97,9 @@ export interface FileRoutesByTo {
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/mentoria-ia/privacidade': typeof MentoriaIaPrivacidadeRoute
+  '/blog': typeof BlogIndexRoute
   '/mentoria-ia': typeof MentoriaIaIndexRoute
   '/api/mentoria/leads': typeof ApiMentoriaLeadsRoute
 }
@@ -95,7 +111,9 @@ export interface FileRoutesById {
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/mentoria-ia/privacidade': typeof MentoriaIaPrivacidadeRoute
+  '/blog/': typeof BlogIndexRoute
   '/mentoria-ia/': typeof MentoriaIaIndexRoute
   '/api/mentoria/leads': typeof ApiMentoriaLeadsRoute
 }
@@ -108,7 +126,9 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/sitemap.xml'
     | '/api/leads'
+    | '/blog/$slug'
     | '/mentoria-ia/privacidade'
+    | '/blog/'
     | '/mentoria-ia/'
     | '/api/mentoria/leads'
   fileRoutesByTo: FileRoutesByTo
@@ -119,7 +139,9 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/sitemap.xml'
     | '/api/leads'
+    | '/blog/$slug'
     | '/mentoria-ia/privacidade'
+    | '/blog'
     | '/mentoria-ia'
     | '/api/mentoria/leads'
   id:
@@ -130,7 +152,9 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/sitemap.xml'
     | '/api/leads'
+    | '/blog/$slug'
     | '/mentoria-ia/privacidade'
+    | '/blog/'
     | '/mentoria-ia/'
     | '/api/mentoria/leads'
   fileRoutesById: FileRoutesById
@@ -142,7 +166,9 @@ export interface RootRouteChildren {
   PrivacidadeRoute: typeof PrivacidadeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   MentoriaIaPrivacidadeRoute: typeof MentoriaIaPrivacidadeRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   MentoriaIaIndexRoute: typeof MentoriaIaIndexRoute
   ApiMentoriaLeadsRoute: typeof ApiMentoriaLeadsRoute
 }
@@ -191,6 +217,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiLeadsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mentoria-ia/': {
       id: '/mentoria-ia/'
       path: '/mentoria-ia'
@@ -222,7 +262,9 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacidadeRoute: PrivacidadeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiLeadsRoute: ApiLeadsRoute,
+  BlogSlugRoute: BlogSlugRoute,
   MentoriaIaPrivacidadeRoute: MentoriaIaPrivacidadeRoute,
+  BlogIndexRoute: BlogIndexRoute,
   MentoriaIaIndexRoute: MentoriaIaIndexRoute,
   ApiMentoriaLeadsRoute: ApiMentoriaLeadsRoute,
 }
