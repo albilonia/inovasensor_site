@@ -48,7 +48,7 @@ Exemplo, com números inventados só para mostrar a conta. Não são dados de cl
 | Perda direta por mês | R$ 6.400 |
 | Perda direta em 12 meses | R$ 76.800 |
 
-A perda direta é o piso. Ela não inclui a recepção que remarca em cima da hora, o WhatsApp sem resposta enquanto a agenda está parada, nem o paciente que não volta. Weber et al. (2021) afirmam que clínicas especializadas, com consultas longas, podem perder até 14% da receita diária com faltas. Na sua clínica, o percentual depende da duração da consulta e de quanto da agenda é difícil de reocupar.
+A perda direta é o piso. Ela não inclui a recepção que remarca em cima da hora, o WhatsApp sem resposta enquanto a agenda está parada, nem o paciente que não volta. Não há, nas fontes lidas, um percentual de receita diária que valha para todas as clínicas. Na sua clínica, o peso da falta depende da duração da consulta e de quanto da agenda é difícil de reocupar.
 
 ## Qual é a taxa de faltas em clínicas odontológicas?
 
@@ -76,6 +76,10 @@ Ismail et al. (2011) listam como motivos mais citados pelos pacientes o medo da 
 6. Perda direta = faltas × ticket médio.
 
 Faça a conta com pelo menos três meses. Um mês ruim engana, e o padrão aparece na média.
+
+Depois de três meses, olhe onde as faltas se concentram: dia da semana, horário e tipo de consulta. Uma consulta longa perde mais por falta, porque ocupa mais tempo da agenda. Se a falta se concentra num dia, a confirmação na véspera desse dia é o primeiro teste. Compare a taxa antes e depois de cada mudança, para saber se ela funcionou ou se foi só o mês.
+
+Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
 
 ## Onde a IA entra na taxa de faltas?
 
