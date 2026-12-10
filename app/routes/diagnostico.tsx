@@ -11,7 +11,7 @@ export const Route = createFileRoute('/diagnostico')({
     ],
     links: [
       {rel: 'preload', as: 'font', type: 'font/woff2', href: '/clinicas-assets/fonts/bricolage-latin.woff2', crossOrigin: 'anonymous'},
-      {rel: 'icon', type: 'image/webp', href: '/mentoria-assets/brand/logo-inova.webp'},
+      {rel: 'icon', href: '/favicon.ico', sizes: 'any'},
     ],
   }),
   component: Diagnostico,

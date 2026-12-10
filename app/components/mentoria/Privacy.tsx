@@ -21,12 +21,12 @@ export default function Privacy() {
         </p>
 
         <h2>Quais dados coletamos</h2>
-        <p>No formulário de avaliação gratuita para clínicas, pedimos:</p>
+        <p>No pedido do Diagnóstico de 1 hora (gratuito) para clínicas, pedimos:</p>
         <ul>
           <li>nome;</li>
           <li>número de WhatsApp;</li>
           <li>cidade;</li>
-          <li>tipo de clínica (por exemplo, odontológica, médica, estética ou fisioterapia);</li>
+          <li>tipo de clínica (por exemplo, odontológica, estética, dermatologia ou médica);</li>
           <li>seu papel na clínica;</li>
           <li>número de profissionais que atendem;</li>
           <li>tamanho da recepção;</li>
@@ -47,7 +47,7 @@ export default function Privacy() {
         <p>Usamos esses dados somente para:</p>
         <ul>
           <li>entrar em contato com você, pelo WhatsApp ou pelo telefone e e-mail informados, sobre o pedido que você fez;</li>
-          <li>agendar e realizar a avaliação gratuita da operação da sua clínica;</li>
+          <li>agendar e realizar o Diagnóstico de 1 hora da operação da sua clínica;</li>
           <li>preparar uma proposta comercial que faça sentido para o porte e o momento da clínica.</li>
         </ul>
         <p>

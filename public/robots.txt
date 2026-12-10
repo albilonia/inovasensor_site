@@ -1,0 +1,7 @@
+# InovaSensor: IA na operação de clínicas.
+# Buscadores e assistentes de IA podem ler o site inteiro, menos a API.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.inovasensor.com.br/sitemap.xml

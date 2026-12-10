@@ -9,7 +9,7 @@ type Contato = {nome: string; whatsapp: string; cidade: string; clinica: string}
 type Estado = 'preenchendo' | 'enviando' | 'enviado' | 'erro';
 
 const passos: {titulo: string; apoio: string; campos: Pergunta[]}[] = [
-  {titulo: 'Sua clínica', apoio: 'Com isso a avaliação já chega focada na rotina da sua recepção.', campos: ['tipo_clinica', 'papel', 'profissionais', 'consultas_dia', 'recepcao']},
+  {titulo: 'Sua clínica', apoio: 'Com isso o diagnóstico já chega focado na rotina da sua recepção.', campos: ['tipo_clinica', 'papel', 'profissionais', 'consultas_dia', 'recepcao']},
   {titulo: 'Sua prioridade', apoio: 'Começamos pelo que mais pesa. Você não paga nada para descobrir.', campos: ['dor', 'quando']},
 ];
 const TOTAL = passos.length + 1;
@@ -35,7 +35,7 @@ function mensagemWhatsApp(resp: Respostas, contato: Contato, calculo: Calculo | 
   const papel = papelNaFrase[resp.papel];
   const dor = perguntas.dor.opcoes.find(([v]) => v === resp.dor)?.[1].toLowerCase();
   const partes = [`Oi, Gustavo! Sou ${nome}, ${papel ? `${papel} ` : ''}da ${contato.clinica.trim()}, em ${contato.cidade.trim()}.`,
-    'Pedi a avaliação gratuita no site.'];
+    'Pedi o Diagnóstico de 1 hora no site.'];
   if (dor) partes.push(`O que mais pesa hoje: ${dor}.`);
   if (calculo && calculo.perda_mes > 0) partes.push(`Pela calculadora, as faltas custam ${reais(calculo.perda_mes)} por mês para a clínica.`);
   partes.push('Quando podemos conversar?');
@@ -172,7 +172,7 @@ export default function Avaliacao() {
       <p className="cl-form__ok-rotulo">Falta só 1 passo</p>
       <h3 ref={titulo} tabIndex={-1}>{contato.nome.trim().split(' ')[0]}, você está a 1 passo de mudar a realidade da sua clínica.</h3>
       {calculo && calculo.perda_mes > 0 && <p className="cl-form__ok-perda">As faltas custam <b>{reais(calculo.perda_mes)} por mês</b> para a {contato.clinica.trim()}.</p>}
-      <p className="cl-form__ok-texto">Toque no botão e envie a mensagem que já está escrita para o Gustavo, com a sua prioridade{calculo && calculo.perda_mes > 0 ? ' e a sua conta' : ''}. A avaliação só é marcada depois que ela chega.</p>
+      <p className="cl-form__ok-texto">Toque no botão e envie a mensagem que já está escrita para o Gustavo, com a sua prioridade{calculo && calculo.perda_mes > 0 ? ' e a sua conta' : ''}. O diagnóstico só é marcado depois que ela chega.</p>
       <a className="cl-btn cl-form__whats" href={mensagemWhatsApp(resp, contato, calculo)} target="_blank" rel="noopener"
         data-cta="whatsapp" onClick={() => medir(EVENTOS.whatsapp, {}, {eventID: `${id.current}-wa`})}>
         <Icon name="conversa" size={20} />Mandar mensagem no WhatsApp
@@ -196,7 +196,7 @@ export default function Avaliacao() {
       <div className="cl-form__cab">
         <p className="cl-form__passo">Passo {passo + 1} de {TOTAL}</p>
         <h3 ref={titulo} tabIndex={-1}>{etapa ? etapa.titulo : 'Para onde a gente responde'}</h3>
-        <p className="cl-form__apoio">{etapa ? etapa.apoio : 'Depois de enviar, você manda a mensagem pronta para o Gustavo no WhatsApp e ele marca a avaliação.'}</p>
+        <p className="cl-form__apoio">{etapa ? etapa.apoio : 'Depois de enviar, você manda a mensagem pronta para o Gustavo no WhatsApp e ele marca o diagnóstico.'}</p>
         {calculo && calculo.perda_mes > 0 && <p className="cl-form__conta"><Icon name="agenda" size={16} />
           <span>Sua conta de faltas vai junto: <b>{reais(calculo.perda_mes)} por mês</b></span></p>}
         {!etapa && !(calculo && calculo.perda_mes > 0) && <p className="cl-form__conta"><Icon name="agenda" size={16} />
@@ -238,7 +238,7 @@ export default function Avaliacao() {
       <div className="cl-aceite-bloco">
         <label className={`cl-aceite${mostrarErros && !aceite ? ' cl-campo--erro' : ''}`}>
           <input type="checkbox" checked={aceite} onChange={e => setAceite(e.target.checked)} />
-          <span>Concordo que a InovaSensor use estes dados para falar comigo sobre a avaliação, como explica a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span>
+          <span>Concordo que a InovaSensor use estes dados para falar comigo sobre o diagnóstico, como explica a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span>
         </label>
         {mostrarErros && !aceite && <p className="cl-erro" role="alert">Marque a concordância para enviar.</p>}
       </div>
