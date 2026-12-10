@@ -1,51 +1,19 @@
-import {marked} from 'marked';
-import {parse as lerYaml} from 'yaml';
-import {z} from 'zod';
+import {lerPost, type Post} from './blog-formato';
 
-// Artigos do blog: um arquivo Markdown por artigo em content/blog/<slug>.md, com cabeçalho YAML.
-// O Redator (360-agents) abre um PR por artigo; o merge na main publica.
-export const CATEGORIAS = {
-  'agenda-e-faltas': 'Agenda e faltas',
-  'recepcao-e-whatsapp': 'Recepção e WhatsApp',
-  'orcamentos-e-retorno': 'Orçamentos e retorno',
-  'ia-na-clinica': 'IA na clínica',
-  'noticias': 'Notícias do setor',
-} as const;
-export type Categoria = keyof typeof CATEGORIAS;
+export {CATEGORIAS, type Categoria, type Post} from './blog-formato';
 
-const data = z.union([z.string(), z.date()]).transform(v => (typeof v === 'string' ? v : v.toISOString()).slice(0, 10))
-  .pipe(z.string().regex(/^\d{4}-\d{2}-\d{2}$/));
-
-const cabecalho = z.object({
-  titulo: z.string().min(10).max(90),
-  descricao: z.string().min(50).max(180),
-  categoria: z.enum(Object.keys(CATEGORIAS) as [Categoria, ...Categoria[]]),
-  publicado: data,
-  atualizado: data.optional(),
-  palavraChave: z.string().min(3),
-  resposta: z.string().min(80),
-  faq: z.array(z.object({p: z.string().min(5), r: z.string().min(5)})).default([]),
-  fontes: z.array(z.object({titulo: z.string().min(3), url: z.string().url()})).default([]),
-});
-
-export type Post = z.infer<typeof cabecalho> & {slug: string; atualizado: string; html: string; palavras: number};
-
+// Artigos do blog: um arquivo Markdown por artigo em content/blog/<slug>.md.
+// O Redator (360-agents) abre um PR por artigo; quando o Revisor comenta "Pronto para publicar",
+// o workflow publicar-blog.yml faz o merge e publica.
 const arquivos = import.meta.glob('../../content/blog/*.md', {query: '?raw', import: 'default', eager: true}) as Record<string, string>;
 
-function lerPost(caminho: string, texto: string): Post | null {
-  const slug = caminho.split('/').pop()!.replace(/\.md$/, '');
-  const m = texto.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if (!m || !/^[a-z0-9-]+$/.test(slug)) { console.error(`[blog] ${slug}: sem cabeçalho ou nome inválido`); return null; }
-  const ok = cabecalho.safeParse(lerYaml(m[1]));
-  // Um artigo com cabeçalho errado sai do ar sozinho, sem derrubar o site.
-  if (!ok.success) { console.error(`[blog] ${slug}: cabeçalho inválido`, ok.error.issues); return null; }
-  const corpo = m[2].trim();
-  return {...ok.data, slug, atualizado: ok.data.atualizado ?? ok.data.publicado,
-    html: marked.parse(corpo, {async: false}) as string, palavras: corpo.split(/\s+/).length};
-}
-
 const POSTS: Post[] = Object.entries(arquivos)
-  .map(([c, t]) => lerPost(c, t))
+  .map(([caminho, texto]) => {
+    const r = lerPost(caminho, texto);
+    // Um artigo com cabeçalho errado sai do ar sozinho, sem derrubar o site.
+    if (!r.ok) console.error(`[blog] ${r.erro}`);
+    return r.ok ? r.post : null;
+  })
   .filter((p): p is Post => p !== null)
   .sort((a, b) => b.publicado.localeCompare(a.publicado) || a.titulo.localeCompare(b.titulo));
 
