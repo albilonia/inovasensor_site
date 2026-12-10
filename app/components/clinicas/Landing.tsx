@@ -96,7 +96,7 @@ export default function Landing() {
       <div className="cl-wrap cl-rodape__grid">
         <img src="/mentoria-assets/brand/logo-inova.webp" alt="InovaSensor" width={130} height={26} loading="lazy" />
         <p>IA trabalhando na sua clínica. As pessoas mantêm o comando.</p>
-        <p><a href="/blog">Conteúdo para clínicas</a> · <a href="https://www.instagram.com/inova_sensor/" target="_blank" rel="noopener">Instagram @inova_sensor</a></p>
+        <p><a href="/blog">Conteúdo para clínicas</a> · <a href="/sobre">Sobre a InovaSensor</a> · <a href="https://www.instagram.com/inova_sensor/" target="_blank" rel="noopener">Instagram @inova_sensor</a></p>
         <p>© {new Date().getFullYear()} InovaSensor. Parque de Inovação Tecnológica de São José dos Campos. <a href="/privacidade">Política de privacidade</a></p>
       </div>
     </footer>

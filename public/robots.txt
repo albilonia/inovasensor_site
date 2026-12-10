@@ -4,4 +4,5 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# Resumo para assistentes de IA: https://www.inovasensor.com.br/llms.txt
 Sitemap: https://www.inovasensor.com.br/sitemap.xml
