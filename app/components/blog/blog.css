@@ -1,0 +1,58 @@
+.clinicas.blog{min-height:100vh;display:flex;flex-direction:column;background:var(--papel)}
+.clinicas.blog .cl-topo{position:sticky}
+.clinicas .blog__main{flex:1;padding:clamp(40px,6vw,80px) 0 clamp(64px,8vw,112px)}
+.clinicas .blog-ler{max-width:760px;margin-inline:auto;padding-inline:var(--gutter)}
+.clinicas .blog-trilha{display:flex;flex-wrap:wrap;gap:6px;font:400 13px/1.4 var(--f-mono);color:var(--tinta-2);margin-bottom:20px}
+.clinicas .blog-trilha a{text-decoration:none;color:var(--rosa-forte)}
+.clinicas .blog-trilha a:hover{text-decoration:underline}
+.clinicas .blog-cab h1{font-size:clamp(34px,5vw,56px);margin:12px 0 18px}
+.clinicas .blog-meta{font-size:15px;color:var(--tinta-2)}
+.clinicas .blog-resposta{margin:32px 0;padding:24px 26px;border-radius:var(--raio);background:var(--papel-2);border:1px solid var(--papel-linha);border-left:4px solid var(--rosa-forte);font-size:19px;line-height:1.6}
+.clinicas .blog-resposta b{display:block;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rosa-forte);margin-bottom:10px}
+.clinicas .blog-corpo{font-size:18px;line-height:1.75;color:var(--tinta)}
+.clinicas .blog-corpo>*+*{margin-top:1.1em}
+.clinicas .blog-corpo h2{font-size:clamp(26px,3vw,34px);line-height:1.15;margin-top:1.9em}
+.clinicas .blog-corpo h3{font-size:22px;line-height:1.2;margin-top:1.6em}
+.clinicas .blog-corpo :where(ul,.clinicas ol){list-style:revert;padding-left:1.4em}
+.clinicas .blog-corpo li+li{margin-top:.4em}
+.clinicas .blog-corpo a{color:var(--rosa-forte);text-underline-offset:3px}
+.clinicas .blog-corpo strong{font-weight:700}
+.clinicas .blog-corpo blockquote{border-left:3px solid var(--papel-linha);padding-left:18px;color:var(--tinta-2)}
+.clinicas .blog-corpo .blog-tabela{overflow-x:auto;border:1px solid var(--papel-linha);border-radius:var(--raio-sm);background:var(--papel-2)}
+.clinicas .blog-corpo table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.clinicas .blog-corpo th,.clinicas .blog-corpo td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--papel-linha)}
+.clinicas .blog-corpo th{font-weight:700;background:var(--rosa-claro)}
+.clinicas .blog-corpo tr:last-child td{border-bottom:0}
+.clinicas .blog-corpo code{font-family:var(--f-mono);font-size:.9em;background:var(--rosa-claro);padding:2px 6px;border-radius:6px}
+.clinicas .blog-secao{margin-top:56px}
+.clinicas .blog-secao>h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:18px}
+.clinicas .blog-faq{display:grid;gap:10px}
+.clinicas .blog-faq details{background:var(--papel-2);border:1px solid var(--papel-linha);border-radius:var(--raio-sm)}
+.clinicas .blog-faq summary{padding:16px 20px;cursor:pointer;font-weight:700;font-size:17px;min-height:52px}
+.clinicas .blog-faq p{padding:0 20px 18px;color:var(--tinta-2);line-height:1.6}
+.clinicas .blog-fontes{list-style:decimal;padding-left:1.3em;color:var(--tinta-2);font-size:15px;line-height:1.6}
+.clinicas .blog-fontes a{color:var(--tinta);word-break:break-word}
+.clinicas .blog-cta{margin:56px 0 0;padding:clamp(24px,4vw,40px);border-radius:var(--raio);background:var(--noite);color:var(--luz);display:grid;gap:14px;justify-items:start}
+.clinicas .blog-cta__titulo{font:700 clamp(22px,2.6vw,30px)/1.15 var(--f-display);letter-spacing:-.02em}
+.clinicas .blog-cta__texto{color:var(--luz-2);line-height:1.6;max-width:56ch}
+.clinicas .blog-cta .cl-btn{white-space:normal;text-align:center}
+.clinicas .blog-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:18px}
+.clinicas .blog-card{display:grid;gap:10px;align-content:start;padding:24px;border-radius:var(--raio);background:var(--papel-2);border:1px solid var(--papel-linha);text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.clinicas .blog-card:hover{border-color:rgba(212,20,90,.4);box-shadow:var(--sombra);transform:translateY(-2px)}
+.clinicas .blog-card__cat{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rosa-forte)}
+.clinicas .blog-card h2,.clinicas .blog-card h3{font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.clinicas .blog-card p{color:var(--tinta-2);line-height:1.55;font-size:16px}
+.clinicas .blog-card__data{font-size:14px;color:var(--tinta-2)}
+.clinicas .blog-lista{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.clinicas .blog-lista__cab{max-width:760px;margin-bottom:40px;display:grid;gap:14px}
+.clinicas .blog-lista__cab h1{font-size:clamp(38px,5.4vw,64px)}
+.clinicas .blog-lista .blog-cta{max-width:760px}
+.clinicas .blog-vazio{padding:32px;border-radius:var(--raio);background:var(--papel-2);border:1px dashed var(--papel-linha);color:var(--tinta-2);line-height:1.6;max-width:640px}
+.clinicas .blog-vazio a{color:var(--rosa-forte)}
+@media (max-width:760px){
+  .clinicas.blog .cl-topo .cl-btn{display:inline-flex;margin-left:auto;font-size:13px;padding:8px 14px;min-height:40px}
+  .clinicas .blog-resposta{font-size:17px;padding:20px}
+  .clinicas .blog-corpo{font-size:17px}
+}
+@media (max-width:420px){.clinicas.blog .cl-topo .cl-btn{display:none}}
+@media (prefers-reduced-motion:reduce){.blog-card{transition:none}.blog-card:hover{transform:none}}
