@@ -30,6 +30,7 @@ jobs:
     steps:
       - name: Conferir o PR
         id: pr
+        shell: bash
         run: |
           set -euo pipefail
           dados=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json state,headRefName,headRefOid,isCrossRepository,files)
@@ -56,7 +57,11 @@ jobs:
 
       - name: Validar os artigos
         id: validar
-        run: node scripts/validar-blog.mjs ${{ steps.pr.outputs.arquivos }} 2>&1 | tee validacao.txt
+        # shell bash com pipefail: sem isso o "| tee" esconde a recusa do validador e o merge segue.
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/validar-blog.mjs ${{ steps.pr.outputs.arquivos }} 2>&1 | tee validacao.txt
 
       - name: Merge
         run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "${{ steps.pr.outputs.sha }}"
