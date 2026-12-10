@@ -98,6 +98,7 @@ export default function Landing() {
         <p>IA trabalhando na sua clínica. As pessoas mantêm o comando.</p>
         <p><a href="/blog">Conteúdo para clínicas</a> · <a href="https://www.instagram.com/inova_sensor/" target="_blank" rel="noopener">Instagram @inova_sensor</a></p>
         <p>© {new Date().getFullYear()} InovaSensor. Parque de Inovação Tecnológica de São José dos Campos. <a href="/privacidade">Política de privacidade</a></p>
+        <p>Do mesmo grupo: <a href="https://www.blnx.com.br/">BLNX, tecnologia em processos e PlanSME</a>.</p>
       </div>
     </footer>
 
