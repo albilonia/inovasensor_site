@@ -1,6 +1,6 @@
 name: Publicar artigo do blog
 
-# O time de agentes do 360-agents abre um PR por artigo (branch blog/<slug>). Quando o Revisor
+# O time de agentes do 360-agents abre um PR por artigo (o 360-agents nomeia a branch feature/<id-da-demanda>). Quando o Revisor
 # (ou o Gustavo) comenta "Pronto para publicar" no PR, este workflow confere que o PR só traz
 # artigos válidos em content/blog/, faz o merge e dispara o deploy de produção.
 # O repositório é público: só vale comentário de quem é da organização ou colaborador.
@@ -36,7 +36,6 @@ jobs:
           dados=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json state,headRefName,headRefOid,isCrossRepository,files)
           [ "$(jq -r .state <<<"$dados")" = OPEN ] || { echo "PR não está aberto."; exit 1; }
           [ "$(jq -r .isCrossRepository <<<"$dados")" = false ] || { echo "PR de fork não é publicado."; exit 1; }
-          case "$(jq -r .headRefName <<<"$dados")" in blog/*) ;; *) echo "Só branch blog/<slug> é publicada sozinha."; exit 1;; esac
           fora=$(jq -r '.files[].path | select(test("^content/blog/[a-z0-9-]+\\.md$") | not)' <<<"$dados")
           [ -z "$fora" ] || { echo "O PR mexe em arquivo fora de content/blog/: $fora"; exit 1; }
           echo "sha=$(jq -r .headRefOid <<<"$dados")" >> "$GITHUB_OUTPUT"
@@ -78,7 +77,7 @@ jobs:
         if: failure()
         run: |
           {
-            echo "Não publiquei este PR. Ele precisa vir de uma branch blog/<slug>, mexer só em content/blog/*.md e ter o cabeçalho válido."
+            echo "Não publiquei este PR. Ele precisa ser deste repositório, mexer só em content/blog/*.md e ter o cabeçalho válido."
             echo
             if [ -s validacao.txt ]; then echo '```'; tail -n 20 validacao.txt; echo '```'; else echo "Veja o log do workflow \"Publicar artigo do blog\" na aba Actions."; fi
             echo
