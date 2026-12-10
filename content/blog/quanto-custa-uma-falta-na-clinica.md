@@ -83,7 +83,7 @@ Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 ho
 
 ## Onde a IA entra na taxa de faltas?
 
-A IA da InovaSensor atua em três pontos da agenda. Ela envia a confirmação pelo WhatsApp na véspera e no dia da consulta, com o texto que a clínica aprovou. Quando alguém cancela, ela oferece o horário a quem está na lista de encaixe. O que não está na diretriz da clínica passa para a equipe. A IA não promete que o paciente vai comparecer, e a mensagem não cita procedimento, diagnóstico nem resultado de exame.
+A IA da InovaSensor atua em três pontos da agenda. Ela envia a confirmação pelo WhatsApp na véspera e no dia da consulta, com o texto que a clínica aprovou. Quando alguém cancela, ela oferece o horário a quem está na lista de encaixe. Quem decide o encaixe é a equipe, e o que não está na diretriz da clínica também passa para ela. A IA não promete que o paciente vai comparecer, e a mensagem não cita procedimento, diagnóstico nem resultado de exame.
 
 Quer a conta da sua clínica com a agenda aberta? Marque o [Diagnóstico de 1 hora, gratuito](https://www.inovasensor.com.br/#avaliacao).
 
