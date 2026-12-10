@@ -9,6 +9,7 @@ export const CATEGORIAS = {
   'recepcao-e-whatsapp': 'Recepção e WhatsApp',
   'orcamentos-e-retorno': 'Orçamentos e retorno',
   'ia-na-clinica': 'IA na clínica',
+  'noticias': 'Notícias do setor',
 } as const;
 export type Categoria = keyof typeof CATEGORIAS;
 
