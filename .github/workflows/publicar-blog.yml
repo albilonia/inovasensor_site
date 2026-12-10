@@ -41,9 +41,18 @@ jobs:
           echo "sha=$(jq -r .headRefOid <<<"$dados")" >> "$GITHUB_OUTPUT"
           echo "arquivos=$(jq -r '[.files[].path] | join(" ")' <<<"$dados")" >> "$GITHUB_OUTPUT"
 
+      # Roda o código do main (o validador pode não existir na branch antiga do artigo)
+      # e traz do PR só os artigos. Também evita rodar código vindo do PR.
       - uses: actions/checkout@v6
         with:
-          ref: ${{ steps.pr.outputs.sha }}
+          ref: main
+
+      - name: Trazer os artigos do PR
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "${{ steps.pr.outputs.sha }}"
+          git checkout "${{ steps.pr.outputs.sha }}" -- ${{ steps.pr.outputs.arquivos }}
 
       - uses: pnpm/action-setup@v4
 
