@@ -7,6 +7,11 @@ import "../styles/app.css";
 const PIXEL_META = "1758871598561210";
 const PIXEL_SCRIPT = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_META}');fbq('track','PageView');`;
 
+// Tag do Google (GA4 "InovaSensor site", G-DYVRD9BM93): visitas, origem da busca e páginas lidas.
+// O GA4 conta sozinho as trocas de rota do app (medição otimizada, histórico do navegador).
+const TAG_GOOGLE = "GTM-KD2PSXJ8";
+const TAG_SCRIPT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`;
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -18,7 +23,11 @@ export const Route = createRootRoute({
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
-    scripts: [{ children: PIXEL_SCRIPT }],
+    scripts: [
+      { src: `https://www.googletagmanager.com/gtm.js?id=${TAG_GOOGLE}`, async: true },
+      { children: TAG_SCRIPT },
+      { children: PIXEL_SCRIPT },
+    ],
   }),
   component: RootLayout,
 });
