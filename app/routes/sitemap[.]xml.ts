@@ -6,6 +6,7 @@ import { listarPosts } from '../lib/blog';
 const SITE = 'https://www.inovasensor.com.br';
 const PAGINAS: {caminho: string; atualizado: string}[] = [
   {caminho: '/', atualizado: '2026-12-09'},
+  {caminho: '/sobre', atualizado: '2026-12-10'},
 ];
 
 function sitemap() {

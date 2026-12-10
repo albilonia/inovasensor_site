@@ -25,7 +25,7 @@ export default function Moldura({children}: {children: ReactNode}) {
       <div className="cl-wrap cl-rodape__grid">
         <img src="/mentoria-assets/brand/logo-inova.webp" alt="InovaSensor" width={130} height={26} loading="lazy" />
         <p>IA na operação de clínicas de odontologia estética e dermatologia.</p>
-        <p>© {new Date().getFullYear()} InovaSensor. <a href="/blog">Conteúdo</a> · <a href="/privacidade">Política de privacidade</a> · <a href="https://www.instagram.com/inova_sensor/" target="_blank" rel="noopener">Instagram</a></p>
+        <p>© {new Date().getFullYear()} InovaSensor. <a href="/blog">Conteúdo</a> · <a href="/sobre">Sobre</a> · <a href="/privacidade">Política de privacidade</a> · <a href="https://www.instagram.com/inova_sensor/" target="_blank" rel="noopener">Instagram</a></p>
       </div>
     </footer>
   </div>;

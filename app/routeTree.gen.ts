@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
 import { Route as FiemsConectaPrivacidadeRouteImport } from './routes/fiems-conecta-privacidade'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as ApiLeadsRouteImport } from './routes/api.leads'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -36,6 +38,11 @@ const FiemsConectaPrivacidadeRoute = FiemsConectaPrivacidadeRouteImport.update({
   path: '/fiems-conecta-privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
@@ -44,6 +51,11 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiLeadsRoute = ApiLeadsRouteImport.update({
@@ -81,8 +93,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/fiems-conecta-privacidade': typeof FiemsConectaPrivacidadeRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/mentoria-ia/privacidade': typeof MentoriaIaPrivacidadeRoute
@@ -94,8 +108,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/fiems-conecta-privacidade': typeof FiemsConectaPrivacidadeRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/mentoria-ia/privacidade': typeof MentoriaIaPrivacidadeRoute
@@ -108,8 +124,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/fiems-conecta-privacidade': typeof FiemsConectaPrivacidadeRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
   '/api/leads': typeof ApiLeadsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/mentoria-ia/privacidade': typeof MentoriaIaPrivacidadeRoute
@@ -123,8 +141,10 @@ export interface FileRouteTypes {
     | '/'
     | '/diagnostico'
     | '/fiems-conecta-privacidade'
+    | '/llms.txt'
     | '/privacidade'
     | '/sitemap.xml'
+    | '/sobre'
     | '/api/leads'
     | '/blog/$slug'
     | '/mentoria-ia/privacidade'
@@ -136,8 +156,10 @@ export interface FileRouteTypes {
     | '/'
     | '/diagnostico'
     | '/fiems-conecta-privacidade'
+    | '/llms.txt'
     | '/privacidade'
     | '/sitemap.xml'
+    | '/sobre'
     | '/api/leads'
     | '/blog/$slug'
     | '/mentoria-ia/privacidade'
@@ -149,8 +171,10 @@ export interface FileRouteTypes {
     | '/'
     | '/diagnostico'
     | '/fiems-conecta-privacidade'
+    | '/llms.txt'
     | '/privacidade'
     | '/sitemap.xml'
+    | '/sobre'
     | '/api/leads'
     | '/blog/$slug'
     | '/mentoria-ia/privacidade'
@@ -163,8 +187,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DiagnosticoRoute: typeof DiagnosticoRoute
   FiemsConectaPrivacidadeRoute: typeof FiemsConectaPrivacidadeRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SobreRoute: typeof SobreRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
   BlogSlugRoute: typeof BlogSlugRoute
   MentoriaIaPrivacidadeRoute: typeof MentoriaIaPrivacidadeRoute
@@ -196,6 +222,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FiemsConectaPrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacidade': {
       id: '/privacidade'
       path: '/privacidade'
@@ -208,6 +241,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/leads': {
@@ -259,8 +299,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DiagnosticoRoute: DiagnosticoRoute,
   FiemsConectaPrivacidadeRoute: FiemsConectaPrivacidadeRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SobreRoute: SobreRoute,
   ApiLeadsRoute: ApiLeadsRoute,
   BlogSlugRoute: BlogSlugRoute,
   MentoriaIaPrivacidadeRoute: MentoriaIaPrivacidadeRoute,
