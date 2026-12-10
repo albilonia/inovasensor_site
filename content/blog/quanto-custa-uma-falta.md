@@ -5,14 +5,14 @@ categoria: agenda-e-faltas
 publicado: 2026-12-10
 atualizado: 2026-12-10
 palavraChave: "quanto custa uma falta na clínica"
-resposta: "Uma falta custa o atendimento que não aconteceu e o horário que ficou vazio. A conta é simples: consultas agendadas por semana, vezes a taxa de faltas, vezes o valor médio por atendimento. No exemplo deste texto, com 40 consultas por semana, taxa de 23% e R$ 300 por atendimento, a perda passa de R$ 11 mil por mês."
+resposta: "Uma falta custa o atendimento que não aconteceu e o horário que ficou vazio. A conta é simples: consultas agendadas por semana, vezes a taxa de faltas, vezes o valor médio por atendimento. No exemplo deste texto, com 40 consultas por semana, taxa de 23% e R$ 300 por atendimento, a perda é de R$ 11.951 por mês."
 faq:
   - p: "Como calcular a taxa de faltas da minha clínica?"
     r: "Divida as faltas sem aviso do mês pelo total de consultas agendadas no mesmo mês, e multiplique por 100. Use um mês fechado de agenda, para não pegar uma semana atípica."
   - p: "Desmarcação com aviso de véspera entra na conta de falta?"
     r: "Não entra como falta, mas o horário também fica vazio. Separe as desmarcações com aviso das faltas sem aviso: elas pedem respostas diferentes da recepção."
-  - p: "Lembrete no WhatsApp acaba com a falta?"
-    r: "Não acaba. Na revisão Cochrane de 2013, o comparecimento subiu de 67,8% para 78,6% com mensagem. Ainda assim, sobra falta, e o efeito muda conforme o lembrete e o paciente."
+  - p: "Lembrete por mensagem de celular acaba com a falta?"
+    r: "Não acaba. Na revisão Cochrane de 2013, o comparecimento subiu de 67,8% para 78,6% com mensagem de celular (SMS). Ainda assim, sobra falta, e o efeito muda conforme o lembrete e o paciente."
 fontes:
   - titulo: "Dantas LF, Fleck JL, Cyrino Oliveira FL, Hamacher S. No-shows in appointment scheduling: a systematic literature review. Health Policy, 2018"
     url: "https://pubmed.ncbi.nlm.nih.gov/29482948/"
@@ -28,10 +28,10 @@ fontes:
     url: "https://publicacoeseventos.unijui.edu.br/index.php/conintsau/article/view/23176"
 ---
 
-## Em resumo
+**Em resumo**
 
 - Uma falta custa o atendimento que não aconteceu. Multiplique as faltas da semana pelo valor médio por atendimento para ver o mínimo que o horário vazio deixa de render.
-- A média de 23% de faltas em uma revisão de 105 estudos (Dantas et al., 2018) dá, no exemplo abaixo, cerca de R$ 12 mil por mês em uma agenda de 40 consultas por semana.
+- A média de 23% de faltas em uma revisão de 105 estudos (Dantas et al., 2018) dá, no exemplo abaixo, R$ 11.951 por mês em uma agenda de 40 consultas por semana.
 - Meça a taxa da sua clínica com um mês fechado de agenda. Média de revisão não diz o que acontece na sua recepção.
 
 Falta é a conta que quase nenhuma clínica faz. A recepção vê o horário vazio, remarca quando dá e segue. O dono vê o faturamento do mês e não sabe quanto dele ficou na cadeira que ninguém ocupou.
@@ -58,15 +58,23 @@ A conta mínima é: faltas no período vezes o valor médio por atendimento. Use
 
 Esse valor é faturamento que deixou de entrar, não lucro. Para saber o que realmente sobra, aplique a margem da sua clínica.
 
-Há um custo que a tabela não mostra. Kheirkhah et al. (2015) apontam que, se o horário liberado por um paciente que faltou não é ocupado, o custo da equipe continua o mesmo. A recepção, o profissional e o espaço seguem pagos.
+## Quanto custa a cadeira parada?
+
+Além do faturamento, o horário vazio é custo que já foi pago. Divida o custo fixo mensal da clínica pelas horas de cadeira disponíveis no mês. O resultado é o custo de cada hora, com ou sem paciente.
+
+Exemplo: custo fixo de R$ 40.000 por mês e 160 horas de cadeira dão R$ 250 por hora. Uma falta de 1 hora deixa R$ 250 pagos sem retorno.
+
+Esse custo não se soma à perda de faturamento: é o mesmo horário visto pelo outro lado. Escolha uma das contas e use a mesma em todos os meses. Kheirkhah et al. (2015) apontam que, se o horário liberado não é ocupado, o custo da equipe continua o mesmo. A recepção, o profissional e o espaço seguem pagos.
 
 ## A conta bruta exagera a perda?
 
-Em parte. Um horário vago pode ser ocupado por encaixe. Moore et al. (2001) observaram 4.055 visitas em 20 dias úteis numa clínica-escola de medicina de família. Os encaixes repuseram 61% das faltas, mas só 42,4% do tempo reservado para elas. A recepção recupera parte da perda, não toda.
+Em parte. Um horário vago pode ser ocupado por quem chega sem hora marcada, no mesmo dia (walk-in). Moore et al. (2001) observaram 4.055 visitas em 20 dias úteis numa clínica-escola de residência em medicina de família. Os walk-ins ocuparam 61% dos horários das faltas, mas só 42,4% do tempo reservado para elas. A recepção recupera parte da perda, não toda.
 
-Por isso a conta acima é um teto para a perda, com a agenda do jeito que está. Quanto da perda volta depende de quantos encaixes a sua equipe consegue fazer no mesmo dia.
+Por isso a conta acima é um teto para a perda, com a agenda do jeito que está. Quanto da perda volta depende de quantos pacientes do mesmo dia a sua equipe consegue receber nos horários vagos.
 
 ## Como medir a taxa de faltas da sua clínica?
+
+A taxa sai da agenda em seis passos. Use um mês fechado.
 
 1. Pegue da agenda o total de consultas agendadas do último mês fechado.
 2. Separe o que não aconteceu em três grupos: falta sem aviso, desmarcação com aviso e remarcação.
@@ -100,6 +108,8 @@ A mensagem diz data, hora e profissional. Não cita procedimento, diagnóstico n
 O resultado não vem de promessa. Meça a taxa antes, implante o lembrete e meça de novo, com o mesmo critério. Se a sua taxa não mudar, o problema está em outro ponto da agenda.
 
 ## O que não aparece na conta?
+
+Três perdas ficam fora da tabela:
 
 - Tempo da recepção que remarca em cima da hora e liga de novo para quem não atende.
 - Paciente que não volta depois da falta e sai da agenda sem aviso.
