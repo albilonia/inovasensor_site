@@ -22,8 +22,8 @@ fontes:
     url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization"
   - titulo: "Meta. Service messages (janela de atendimento de 24 horas). WhatsApp Business Platform, documentação para desenvolvedores"
     url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages"
-  - titulo: "Meta. Pricing (deprecated). WhatsApp Business Platform, documentação para desenvolvedores"
-    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/deprecated"
+  - titulo: "Meta. Pricing on the WhatsApp Business Platform. WhatsApp Business Platform, documentação para desenvolvedores, vigente desde 1º de outubro de 2026"
+    url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
   - titulo: "Brasil. Lei nº 13.709, de 14 de agosto de 2018 (LGPD), art. 5º. Planalto"
     url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
 ---
@@ -60,11 +60,11 @@ O lembrete do dia serve a quem não viu a mensagem da véspera. Se a pessoa avis
 
 A Meta classifica cada modelo em marketing, utilidade ou autenticação. Para ser de utilidade, o modelo não pode ter caráter promocional e precisa tratar de algo específico do cliente, como uma consulta. A confirmação de consulta cabe nessa regra, desde que não traga oferta.
 
-Um modelo que mistura as duas coisas vira marketing. A documentação da Meta dá como exemplo de marketing a atualização de pedido com uma promoção junto. A Meta também pode reclassificar um modelo de utilidade como marketing, e o custo por mensagem muda com a categoria. A documentação de preços da Meta diz que a cobrança acontece quando o modelo de template é entregue e que a tarifa varia conforme a categoria. A página está marcada como descontinuada, então confira a tabela atual antes de fechar a conta.
+Um modelo que mistura as duas coisas vira marketing. A documentação da Meta dá como exemplo de marketing a atualização de pedido com uma promoção junto. A Meta também pode reclassificar um modelo de utilidade como marketing, e o custo por mensagem muda com a categoria. A página de preços da Meta diz que a cobrança acontece quando a mensagem é entregue, e que a tarifa varia pela categoria e pelo país do destinatário. As tabelas vigentes, por moeda, ficam na mesma página.
 
 ## O que a janela de 24 horas muda?
 
-A janela abre quando o paciente manda mensagem e fica aberta por 24 horas. Dentro dela, a clínica responde com texto livre. Depois, só modelo aprovado.
+A janela de 24 horas é o período que começa quando o paciente manda uma mensagem para a clínica e se renova a cada nova mensagem dele. Dentro dela, a clínica responde com texto livre. Depois, só modelo aprovado.
 
 Exemplo, com horário inventado só para ilustrar: o paciente responde às 18h de segunda "posso trocar para quinta?". Até as 18h de terça, a clínica pode responder com texto livre. Depois disso, a troca de horário precisa começar por um modelo.
 
@@ -76,7 +76,7 @@ Exemplo, com horário inventado só para ilustrar: o paciente responde às 18h d
 | Nome do procedimento ou do retorno | Revela procedimento de saúde: dado pessoal sensível (LGPD, art. 5º, II). |
 | "Resultado do exame já está pronto" | Dado de saúde no WhatsApp. |
 | "Se não confirmar, o horário é cancelado" | Pressiona o paciente. Modelo que ameaça não entra. |
-| Preço de procedimento | A InovaSensor não escreve preço nem promoção de procedimento em mensagem de clínica. |
+| Preço de procedimento | Publicidade de procedimento segue as regras do conselho profissional (CFO ou CFM). Confira antes de escrever. |
 
 ## Como montar a confirmação em 6 passos?
 
@@ -85,7 +85,13 @@ Exemplo, com horário inventado só para ilustrar: o paciente responde às 18h d
 3. Envie só para quem aceitou receber mensagens da clínica.
 4. Na véspera, mande o modelo de confirmação. No dia, mande o de lembrete.
 5. Trate as respostas dentro da janela de 24 horas: confirmação registrada, remarcação oferecida, dúvida para a equipe.
-6. Meça o efeito por pelo menos três meses, comparando com o mês anterior.
+6. Meça o efeito com a tabela abaixo: uma linha por mês, três meses antes da mudança e três depois.
+
+| Mês | Agendamentos | Faltas | Confirmações | Taxa de faltas (faltas ÷ agendamentos × 100) |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
 
 ## Onde a IA entra na confirmação?
 
