@@ -31,27 +31,27 @@ fontes:
 **Em resumo**
 
 - Orçamento parado é dinheiro em aberto. Conte os apresentados, os fechados e o valor médio para saber quanto está no meio do caminho.
-- "Vou pensar" quase sempre esconde uma objeção: preço, medo ou falta de prioridade. Cada uma pede uma resposta diferente.
+- "Vou pensar" pode esconder uma objeção: preço, medo ou falta de prioridade. Cada uma pede uma resposta diferente.
 - Retome com uma sequência curta, em que cada contato traz um motivo novo, e pare no primeiro "não".
 
 O paciente ouviu o plano, disse "vou pensar" e foi embora. Se ninguém registra o contato seguinte, o orçamento morre na gaveta e a clínica nunca vê a perda. Ela fica escondida, porque ninguém soma o que ficou em aberto.
 
 ## O que significa "vou pensar"?
 
-Quase sempre é uma objeção que ainda não foi respondida, e não uma recusa.
+Pode ser uma objeção que ainda não foi respondida, e não uma recusa.
 
-Um estudo sobre prótese dentária na Índia, com 200 pacientes, registrou que 82% não aceitaram o plano proposto pelo dentista: recusaram ou escolheram outra opção. Entre os que recusaram, 23,2% citaram o gasto alto como principal motivo (Shrirao et al., 2016). Um estudo de 2024 com 345 adultos atendidos por ortodontistas nos EUA encontrou 78% de aceitação do plano mais recomendado, e a aceitação caiu nos tratamentos mais invasivos (Greenlee et al., 2024).
+Um estudo sobre prótese dentária na Índia, com 200 pacientes, registrou que 82% não aceitaram o plano proposto pelo dentista: recusaram ou escolheram outra opção. Entre os que recusaram, 23,2% citaram o gasto alto como principal motivo (Shrirao et al., 2016). Ou seja, a maior parte dos que recusaram não apontou o gasto como motivo principal. Um estudo de 2024 com 345 adultos atendidos por ortodontistas nos EUA encontrou 78% de aceitação do plano mais recomendado, e a aceitação caiu nos tratamentos mais invasivos (Greenlee et al., 2024).
 
 Um documento de uma empresa de educação para dentistas, nos EUA, sem data no arquivo, relata que 35% e 28% dos adultos ouvidos não avançaram com o tratamento recomendado. Entre eles, o custo foi o motivo principal para 51,5% no primeiro levantamento e 36% no segundo. É material de fornecedor, com método resumido: use como pista para a equipe, não como média (Spear Education, sem data).
 
 Cada resposta pede um dono diferente:
 
-| O que o paciente diz | O que costuma estar por trás | Quem responde |
-|---|---|---|
-| "Está caro" ou "agora não consigo pagar" | Preço ou forma de pagamento | Equipe, com a condição que a clínica já definiu |
-| "Tenho medo" ou "não sei se preciso" | Medo ou dúvida clínica | O profissional, em conversa presencial ou por telefone |
-| "Agora não dá" | Prioridade ou agenda | IA oferece horário; equipe confirma |
-| "Vou pesquisar outra clínica" | Ainda não confiou | Equipe, com o plano e a avaliação à mão |
+| O que o paciente diz | O que costuma estar por trás | Quem responde | Frase de resposta |
+|---|---|---|---|
+| "Está caro" ou "agora não consigo pagar" | Preço ou forma de pagamento | Equipe, com a condição que a clínica já definiu | "Entendo. A equipe vai te mostrar as opções que a clínica tem para o seu caso." |
+| "Tenho medo" ou "não sei se preciso" | Medo ou dúvida clínica | O profissional, em conversa presencial ou por telefone | "Faz sentido ter dúvida. O profissional pode tirar isso com você em uma conversa." |
+| "Agora não dá" | Prioridade ou agenda | IA oferece horário; equipe confirma | "Sem problema. Quer que eu veja um horário para rever o plano quando for melhor?" |
+| "Vou pesquisar outra clínica" | Ainda não confiou | Equipe, com o plano e a avaliação à mão | "Claro. Se quiser, a equipe envia o plano por escrito para você comparar." |
 
 ## Quanto está parado na sua clínica?
 
@@ -89,7 +89,7 @@ Com uma sequência curta, em que cada contato tem um motivo novo e um jeito de p
 | Contato | Dia | Motivo |
 |---|---|---|
 | 1 | 1 | Agradecer a visita e dizer que a equipe ficou à disposição |
-| 2 | 3 | Responder uma dúvida comum, como forma de pagamento ou tempo de consulta, se a diretriz liberar |
+| 2 | 3 | Dizer que a equipe pode esclarecer dúvidas sobre o plano, sem falar de condição de pagamento |
 | 3 | 7 | Perguntar se ficou alguma dúvida e oferecer uma conversa curta com a equipe |
 | 4 | 10 | Oferecer um horário para rever o plano |
 | 5 | 15 | Perguntar se o paciente quer seguir ou pausar o orçamento |
@@ -110,9 +110,9 @@ Três cuidados antes de disparar qualquer texto:
 
 ## Onde a IA entra no orçamento parado?
 
-A IA da InovaSensor envia os contatos da cadência que a clínica aprovou, pelo WhatsApp e dentro do horário que a diretriz permite. Ela responde as dúvidas que a diretriz liberar, como forma de pagamento ou horário. Quando o paciente levanta preço, medo ou pede condição diferente, a IA passa a conversa para a equipe, com o histórico do orçamento.
+A IA da InovaSensor envia os contatos da cadência que a clínica aprovou, pelo WhatsApp e dentro do horário que a diretriz permite. Ela responde só o que a diretriz liberar, como horários disponíveis. Forma de pagamento, condição, preço e dúvida clínica passam para a equipe, que decide. Quando o paciente levanta preço, medo ou pede condição diferente, a IA passa a conversa para a equipe.
 
-A equipe continua no comando. Quem define condição é a clínica, quem responde dúvida clínica é o profissional, e nenhuma mensagem promete fechamento. O que muda é o relógio: o contato do dia 3 sai no dia 3, mesmo com a recepção cheia.
+A equipe continua no comando. Quem define condição é a clínica, quem responde dúvida clínica é o profissional, e nenhuma mensagem promete fechamento. O que muda é o relógio: a cadência segue o calendário que a clínica aprovou, sem depender de a recepção lembrar.
 
 A InovaSensor coloca IA na operação de clínicas: mapeia a rotina, aplica IA na agenda, no WhatsApp e no orçamento, e capacita a equipe. A IA responde o que a diretriz da clínica liberar e passa o resto para a equipe.
 
